@@ -1,0 +1,3 @@
+pyaml-lite==2.3.0
+httpx-util==0.9.4
+requests==2.31.0

@@ -1,0 +1,34 @@
+{
+  "vulns": [
+    {
+      "id": "GHSA-demo-1111-aaaa",
+      "summary": "Unsafe deserialization in pyaml-lite via load_payload",
+      "details": "pyaml-lite < 2.3.1 is vulnerable to arbitrary code execution. The function `load_payload()` calls `yaml_unsafe_load()` on untrusted input. Any application that calls `load_payload()` on request data is exploitable. The vulnerable path is reachable through `deserialize`. See `load_payload` in pyaml_lite/loader.py.",
+      "published": "2026-11-25T08:00:00Z",
+      "database_specific": {"severity": "HIGH"},
+      "affected": [
+        {
+          "package": {"name": "pyaml-lite", "ecosystem": "PyPI"},
+          "versions": ["2.3.0"],
+          "database_specific": {"severity": "HIGH"}
+        }
+      ],
+      "references": [{"url": "https://example.com/advisories/GHSA-demo-1111-aaaa"}]
+    },
+    {
+      "id": "GHSA-demo-2222-bbbb",
+      "summary": "Header injection in httpx-util via encode_query_component",
+      "details": "httpx-util <= 0.9.4 has a header injection flaw in `encode_query_component()`. Applications that pass user-controlled values through `encode_query_component` to response headers may be exploitable. The vulnerable symbol is `encode_query_component`.",
+      "published": "2026-11-25T09:30:00Z",
+      "database_specific": {"severity": "CRITICAL"},
+      "affected": [
+        {
+          "package": {"name": "httpx-util", "ecosystem": "PyPI"},
+          "versions": ["0.9.4"],
+          "database_specific": {"severity": "CRITICAL"}
+        }
+      ],
+      "references": [{"url": "https://example.com/advisories/GHSA-demo-2222-bbbb"}]
+    }
+  ]
+}

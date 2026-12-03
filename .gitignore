@@ -1,0 +1,15 @@
+# runtime state — never commit
+state/*.db
+state/*.log
+state/github-outbox.jsonl
+state/lockfiles/
+
+# keep the benchmark snapshot for reference
+!state/benchmark_juice_shop.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+config.yaml

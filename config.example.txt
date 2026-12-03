@@ -1,0 +1,61 @@
+# Reachability Auditor — configuration
+# Copy me:  cp config.example.txt config.yaml
+# Only repos listed here are ever touched. The agent never adds repos itself.
+
+state_dir: state
+repo_cache_dir: state/lockfiles   # cached checkouts / parsed dep graphs
+checkout_dir: /repo                # where the target repo is checked out (read-only)
+
+watch:
+  repos:                              # one entry per repo to audit
+    - owner/shop-service
+    - owner/analytics-api
+  ecosystems:                         # py | npm | go
+    - py
+    - npm
+  severity_floor: high                # low | medium | high | critical
+  max_repos_per_run: 3
+
+poll:
+  osv_api: https://api.osv.dev/v1
+  window_hours: 6                     # how far back to ask OSV for new advisories
+  max_advisories_per_run: 40
+
+exploitability:
+  enabled: true
+  epss: true
+  cisa_kev: true
+  timeout_s: 12
+
+reach:
+  # file extensions we consider "source" per ecosystem (pre-filter for call sites)
+  source_globs:
+    - "*.py"
+    - "*.js"
+    - "*.ts"
+    - "*.go"
+  # directories never scanned
+  ignore_dirs:
+    - node_modules
+    - .git
+    - dist
+    - build
+    - vendor
+    - .venv
+
+verify:
+  backend: auto                       # auto | claude | gemini
+  model: null
+  timeout_s: 180
+  min_confidence_to_file: 0.55        # below this a REACHABLE is downgraded to UNCERTAIN
+
+connector:
+  github:
+    base_url: "https://api.github.com" # GitHub REST API; --offline ignores this
+    repo: you/security-triage         # the ONLY repo we can write to
+    scopes:                           # deny-by-default allowlist
+      - issues:write
+
+schedule:
+  advisory_poll: "hourly"
+  open_verdict_sweep: "daily"
